@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arman Amir Portfolio</title>
-<meta name="description" content="Arman Amir builds AI agents and LLM-powered automation. Penn State IST senior with two federal IT contractor internships, available full-time May 2027.">
+<meta name="description" content="Arman Amir builds AI agents and LLM-powered tools. Founder of Optimal Engagement, maker of Tether and Sous. Penn State IST senior with two federal IT contractor internships, available full-time May 2027.">
 <meta name="theme-color" content="#090e27">
 <meta name="color-scheme" content="dark light">
 <meta property="og:title" content="Arman Amir Portfolio">
-<meta property="og:description" content="AI agents and LLM-powered automation. Penn State IST senior, available full-time May 2027.">
+<meta property="og:description" content="AI agents and LLM-powered tools. Founder of Optimal Engagement. Penn State IST senior, available full-time May 2027.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M0 0h46l18 18v46H0z' fill='%23ffb54a'/%3E%3Ctext x='31' y='45' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='30' fill='%231a1203'%3EAA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,6 +49,10 @@
   --warn: #ff8f70;        /* Error states only */
   --shade: rgba(0, 0, 0, .55);
   --glow: rgba(255, 181, 74, .17);
+  --te: #7aa2ff;          /* Tether blue */
+  --te-ink: #9db8ff;
+  --so: #ef6a3e;          /* Sous orange */
+  --so-ink: #ff8c66;
 
   --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -78,6 +82,10 @@
   --warn: #c2452a;
   --shade: rgba(11, 18, 48, .16);
   --glow: rgba(255, 181, 74, .34);
+  --te: #4560c4;
+  --te-ink: #2f46a3;
+  --so: #d4542a;
+  --so-ink: #a6401c;
   color-scheme: light;
 }
 
@@ -154,7 +162,7 @@ small { font-size: inherit; }
 .brand__name { font-size: .86rem; font-weight: 800; font-stretch: 122%; letter-spacing: .01em; text-transform: uppercase; transition: opacity .35s, transform .35s var(--ease); }
 .js .nav:not(.is-solid) .brand__name { opacity: 0; transform: translateX(-8px); }
 .nav__links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); }
-.nav__links a { position: relative; padding: 8px 0; font-size: .92rem; font-weight: 500; text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav__links a { position: relative; padding: 8px 0; white-space: nowrap; font-size: .92rem; font-weight: 500; text-decoration: none; color: var(--muted); transition: color .2s; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--text); }
 .nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease); }
 .nav__links a.is-active::after { transform: scaleX(1); }
@@ -608,9 +616,226 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .foot__in a { text-underline-offset: 4px; }
 
 /* ==========================================================================
+   Optimal Engagement: the studio chapter
+   ========================================================================== */
+h4 { margin: 0; }
+.oe { position: relative; padding-block: clamp(110px, 18vh, 220px) clamp(48px, 8vh, 96px); overflow: clip; }
+.oe::before { content: ""; position: absolute; left: 50%; top: 2%; width: min(1500px, 120vw); height: min(72vh, 680px); translate: -50% 0; background: radial-gradient(closest-side, var(--glow), transparent 72%); pointer-events: none; }
+.oe .wrap { position: relative; }
+.oe__title { margin-top: clamp(8px, 1.6vh, 18px); font-size: 8.4vw; line-height: .95; letter-spacing: -.024em; white-space: nowrap; color: var(--text); }
+.oe__line { display: inline-flex; align-items: center; gap: .16em; padding-block: .04em; }
+.oe__mark { width: 1.38em; height: auto; flex: none; overflow: visible; }
+.oe__eye { fill: var(--text); }
+.oe__pupil { fill: var(--accent); }
+.oe__open, .oe__blink { transform-box: fill-box; transform-origin: 50% 50%; }
+.oe__open { transition: transform .9s var(--pop) .2s; }
+.oe__blink { transition: transform .11s ease-in-out; }
+.oe__blink.is-blink { transform: scaleY(.08); }
+.oe__look { transition: transform .3s var(--ease); }
+.motion .oe__title:not(.is-in) .oe__open { transform: scaleY(.04); }
+.oe__w1 { font-weight: 900; font-variation-settings: "wdth" 116; }
+.oe__w2 { font-weight: 300; font-variation-settings: "wdth" 108; }
+
+.oe__intro { margin-top: clamp(36px, 6vh, 72px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 88px); align-items: start; }
+.oe__intro .lede { margin-top: 0; max-width: 32ch; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.38; font-weight: 500; color: var(--text); }
+.oe__origin { max-width: 52ch; color: var(--muted); font-size: clamp(1.02rem, 1.25vw, 1.12rem); }
+@media (min-width: 900px) { .oe__intro { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .oe__origin { padding-top: .45em; } }
+
+.oe__products { margin-top: clamp(44px, 8vh, 96px); border-top: 1px solid var(--line-2); }
+.prod a { position: relative; display: grid; grid-template-columns: auto auto; grid-template-areas: "name pill" "what what"; justify-content: start; align-items: center; gap: 10px 16px; padding: clamp(20px, 3.4vh, 32px) 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.prod b { grid-area: name; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: .95; font-weight: 800; font-stretch: 114%; letter-spacing: -.024em; color: var(--pc-ink, var(--text)); }
+.prod .pill { grid-area: pill; }
+.prod__what { grid-area: what; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.15rem); }
+.prod a::before { content: ""; position: absolute; left: -18px; top: 0; bottom: 0; width: 3px; background: var(--pc, var(--accent)); transform: scaleY(0); transform-origin: 50% 0; transition: transform .35s var(--ease); }
+.prod a:hover::before, .prod a:focus-visible::before { transform: scaleY(1); }
+.prod a:hover .prod__what { color: var(--text); }
+.prod--te { --pc: var(--te); --pc-ink: var(--te-ink); }
+.prod--so { --pc: var(--so); --pc-ink: var(--so-ink); }
+@media (min-width: 900px) {
+  .prod a { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 5fr); grid-template-areas: "name pill what"; justify-content: stretch; }
+  .prod .pill { justify-self: start; }
+}
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border: 1px solid var(--line-2); font-size: .8rem; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--text); }
+.pill::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--accent); transform: rotate(45deg); }
+.pill--live::before { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+
+.oe__foot { margin-top: clamp(28px, 5vh, 52px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 40px; align-items: center; }
+.oe__role { max-width: 62ch; color: var(--muted); }
+.oe__links { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 1000px) { .oe__foot { grid-template-columns: minmax(0, 1fr) auto; } }
+
+.ctx b.te { color: var(--te-ink); }
+.ctx b.so { color: var(--so-ink); }
+
+/* The attention chart */
+.why__body { margin-top: clamp(12px, 1.8vh, 18px); max-width: 54ch; color: var(--muted); }
+.why__answer { margin-top: clamp(16px, 2.4vh, 24px); max-width: 44ch; padding-left: 16px; border-left: 3px solid var(--accent); font-size: clamp(1.08rem, 1.5vw, 1.3rem); line-height: 1.45; font-weight: 600; color: var(--text); transition: opacity .5s, transform .6s var(--ease); }
+.motion .why__answer:not(.on) { opacity: 0; transform: translate3d(0, 14px, 0); }
+.why__src { margin-top: 16px; font-size: .82rem; color: var(--muted); }
+.why__src a { color: inherit; text-underline-offset: 3px; }
+.why__vis { --c: 26px; display: grid; gap: clamp(10px, 1.8vh, 16px); padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line-2); background: var(--panel); }
+.why__year { font-size: .9rem; font-weight: 700; color: var(--accent-ink); }
+.why__clock { display: flex; align-items: baseline; gap: 14px; }
+.why__num { font-size: clamp(6rem, min(15vw, 26vh), 13rem); line-height: .82; font-weight: 800; font-stretch: 62%; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.why__unit { font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 600; color: var(--muted); }
+.why__cap { font-size: .86rem; color: var(--muted); }
+.why__bars { display: grid; gap: 10px; margin-top: 6px; }
+.why__bar { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 3.4em; align-items: center; gap: 12px; font-size: .84rem; color: var(--muted); transition: color .3s; }
+.why__bar i { position: relative; height: 12px; background: var(--chip); }
+.why__bar i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--faint); transform-origin: 0 50%; transform: scaleX(var(--k, 1)); transition: background-color .3s, box-shadow .3s; }
+.why__bar.is-now { color: var(--text); }
+.why__bar.is-now i::after { background: var(--accent); box-shadow: 0 0 16px var(--glow); }
+.why__bar b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+
+/* Board 4: Tether's generator */
+.b4 { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 2vh, 16px); }
+.b4__top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr) auto; gap: 14px; align-items: start; }
+.b4__files { display: grid; gap: 7px; justify-items: start; }
+.b4__files .cap { margin-bottom: 2px; }
+.fchip { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 5px 10px 5px 5px; border: 1px solid var(--line-2); background: var(--bg-2); font-size: .78rem; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+.fchip i { flex: none; padding: 2px 5px; background: var(--chip); font: 500 .6rem/1.2 var(--mono); color: var(--te-ink); }
+.gen { display: grid; gap: 3px; }
+.gen li { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 5px 9px; border: 1px solid transparent; transition: background-color .3s, border-color .3s, opacity .3s; }
+.gen li::before { content: ""; grid-row: 1 / span 2; width: 9px; height: 9px; margin-left: 2px; border: 2px solid var(--faint); transform: rotate(45deg); transition: background-color .3s, border-color .3s; }
+.gen li b { font-size: .82rem; font-weight: 650; line-height: 1.25; }
+.gen li span { grid-column: 2; font-size: .7rem; line-height: 1.3; color: var(--muted); }
+.motion .gen li:not(.on):not(.done) { opacity: .42; }
+.motion .gen li.on:not(.done) { background: var(--bg-2); border-color: var(--accent); }
+.motion .gen li.on:not(.done)::before { border-color: var(--accent); background: var(--accent); animation: blink .8s steps(2, jump-none) infinite; }
+.gen li.done::before, :root:not(.motion) .gen li::before { border-color: var(--ok); background: var(--ok); }
+.b4__count { display: grid; gap: 8px; min-width: 7.4em; }
+.b4__count div { padding: 8px 12px 9px; border: 1px solid var(--line-2); background: var(--bg-2); }
+.b4__count dt { font-size: .7rem; color: var(--muted); }
+.b4__count dd { margin-top: 2px; font-size: clamp(1.5rem, 4.2cqw, 2.2rem); line-height: 1; font-weight: 800; font-stretch: 62%; font-variant-numeric: tabular-nums; }
+.b4__out { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.b4__shot { display: grid; gap: 5px; }
+.b4__shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line-2); background: #0a1030; }
+.b4__shot figcaption { font-size: .72rem; font-weight: 600; text-align: center; }
+.b4__note { font-size: .72rem; color: var(--muted); }
+@container (max-width: 600px) {
+  .b4__top { grid-template-columns: minmax(0, 1fr) auto; }
+  .b4__files { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 6px 8px; }
+  .b4__files .cap { grid-column: 1 / -1; }
+}
+@container (max-width: 440px) {
+  .b4__top { grid-template-columns: minmax(0, 1fr); }
+  .b4__count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .b4__out { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Tether's channels, sideways */
+.hs { position: relative; }
+.hs__sticky { padding-block: clamp(80px, 14vh, 170px) clamp(20px, 5vh, 56px); overflow: hidden; }
+.hs__head .lede { margin-top: clamp(12px, 2vh, 20px); }
+.hs__viewport { margin-top: clamp(28px, 5vh, 56px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.hs__viewport:focus-visible { outline-offset: -2px; }
+.hs__track { display: flex; gap: clamp(18px, 2.6vw, 36px); width: max-content; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); padding-bottom: 6px; }
+.chan { width: var(--card-w, min(80vw, 540px)); scroll-snap-align: start; }
+.chan__shot { --c: 22px; border: 1px solid var(--line-2); background: var(--panel); }
+.chan__shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.chan__name { margin-top: 16px; font-size: clamp(1.2rem, 1.9vw, 1.65rem); line-height: 1.15; font-weight: 750; font-stretch: 110%; letter-spacing: -.012em; }
+.chan__desc { margin-top: 6px; max-width: 48ch; font-size: .98rem; color: var(--muted); }
+.hs__progress { display: none; width: min(100% - 2 * var(--gutter), var(--max)); height: 2px; margin: clamp(18px, 3vh, 28px) auto 0; background: var(--line-2); }
+.hs__progress i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--hp2, 0)); }
+.motion .hs.is-pinned { height: calc(var(--vh100) + var(--hs-dist, 0px)); }
+.motion .hs.is-pinned .hs__sticky { position: sticky; top: 0; height: var(--vh100); padding-block: calc(var(--nav-h) + 12px) 20px; display: flex; flex-direction: column; justify-content: center; }
+.motion .hs.is-pinned .hs__viewport { overflow: visible; scroll-snap-type: none; }
+.motion .hs.is-pinned .hs__progress { display: block; }
+.motion .hs.is-pinned .hs__track { transform: translate3d(calc(var(--hp2, 0) * var(--hs-dist, 0px) * -1), 0, 0); will-change: transform; }
+.motion .hs.is-pinned .chan { --card-w: clamp(320px, calc((var(--vh100) - 400px) * 1.5), 640px); }
+
+/* Tether: numbers, extras and notes */
+.te-more { padding-top: clamp(48px, 9vh, 110px); }
+.nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.nums > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 20px 16px 22px 0; border-bottom: 1px solid var(--line); }
+.nums dd { font-size: clamp(3.4rem, 7vw, 6.2rem); line-height: .9; font-weight: 800; font-stretch: 62%; font-variant-numeric: tabular-nums; color: var(--te-ink); }
+.nums dt { font-size: .92rem; color: var(--muted); }
+@media (min-width: 900px) { .nums { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.te-extra { margin-top: clamp(32px, 6vh, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px clamp(32px, 5vw, 88px); }
+.te-extra p { max-width: 58ch; font-size: clamp(1.02rem, 1.3vw, 1.15rem); color: var(--muted); }
+@media (min-width: 900px) { .te-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.built__title { margin-top: clamp(64px, 12vh, 140px); }
+.notes { margin-top: clamp(24px, 4.5vh, 48px); display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(32px, 5vw, 88px); border-top: 1px solid var(--line-2); }
+.notes li { display: grid; align-content: start; gap: 8px; padding: 22px 0 24px; border-bottom: 1px solid var(--line); }
+.notes h4 { font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.25; font-weight: 700; font-stretch: 106%; }
+.notes p { max-width: 60ch; color: var(--muted); }
+@media (min-width: 900px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Board 5: the Sous cook view */
+.b5 { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 1.8vh, 14px); }
+.ask { display: grid; gap: 4px; }
+.ask__field { display: flex; align-items: center; min-height: 38px; padding: 0 12px; border: 1px solid var(--line-2); background: var(--bg-2); }
+.type--so { max-width: calc(clamp(0, calc(var(--p) / .16), 1) * 28ch + 4px); border-right-color: var(--so); }
+.ing { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ing li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; align-items: center; padding: 6px 9px; border: 1px solid var(--line-2); background: var(--bg-2); line-height: 1.2; }
+.ing__ic { grid-row: 1 / span 2; width: 28px; height: 28px; }
+.ing li b { font-size: .8rem; font-weight: 650; }
+.ing li span { font-size: .7rem; color: var(--muted); }
+.b5__stage { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+.pan { width: 100%; height: auto; overflow: visible; }
+.pan .pop { transform-box: fill-box; transform-origin: 50% 50%; }
+.pan__handle { fill: #3b4152; stroke: #545b70; stroke-width: 2; }
+.pan__rim { fill: #2b303d; stroke: #454c5f; stroke-width: 2; }
+.pan__base { fill: #353b4a; }
+.pan__steam { stroke: var(--muted); opacity: .55; }
+.pan__steam.on path { animation: rise 2.4s ease-in-out infinite; }
+.pan__steam.on path:nth-child(2) { animation-delay: -.8s; }
+.pan__steam.on path:nth-child(3) { animation-delay: -1.6s; }
+.pan__foam { fill: #f6e7b8; opacity: .92; }
+.pan__foam.on circle { animation: fizz 1.3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+.pan__foam.on circle:nth-child(2n) { animation-delay: -.5s; }
+.pan__foam.on circle:nth-child(3n) { animation-delay: -.9s; }
+.steak { fill: #8e4a2a; }
+.steak__sear { stroke: #5a2a14; stroke-width: 5; stroke-linecap: round; opacity: .75; fill: none; }
+.steak__fat { fill: none; stroke: #ead4ab; stroke-width: 10; stroke-linecap: round; }
+.pan__garlic { fill: #efe6cf; stroke: #cdbf9f; stroke-width: 1.5; }
+.pan__thyme { fill: none; stroke: #7c9a52; stroke-width: 3.5; stroke-linecap: round; }
+.spoon { transform-box: view-box; transform-origin: 340px 8px; }
+.spoon__handle { stroke: #c9cdd8; stroke-width: 7; stroke-linecap: round; fill: none; }
+.spoon__bowl { fill: #d6dae3; stroke: #a9aebb; stroke-width: 2; }
+.motion .spoon.on { animation: baste 1.2s ease-in-out infinite; }
+@keyframes baste { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(9deg); } }
+@keyframes fizz { from { transform: scale(.82); } to { transform: scale(1.12); } }
+@keyframes rise { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+.ring { position: relative; display: grid; place-items: center; }
+.ring svg { width: min(100%, 200px); height: auto; transform: rotate(-90deg); }
+.ring__bg { fill: none; stroke: var(--chip); stroke-width: 9; }
+.ring__fg { fill: none; stroke: var(--so); stroke-width: 9; stroke-dasharray: 314.16; stroke-dashoffset: calc(314.16px * var(--rk, .56)); }
+.ring__in { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; }
+.ring__in b { font-size: clamp(1.7rem, 7cqw, 2.6rem); line-height: 1; font-weight: 800; font-stretch: 62%; font-variant-numeric: tabular-nums; }
+.ring__in span { font-size: .78rem; font-weight: 600; color: var(--muted); }
+.cue { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--so); color: #1d0b04; font-size: .86rem; font-weight: 650; line-height: 1.3; transform-origin: 0 50%; }
+.cue b { flex: none; width: 22px; height: 22px; display: grid; place-items: center; background: #1d0b04; color: #ffb08f; font-weight: 800; }
+.b5__step { font-size: .84rem; color: var(--muted); }
+.b5__step b { color: var(--text); font-weight: 650; }
+@container (max-width: 520px) {
+  .ing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b5__stage { grid-template-columns: minmax(0, 1fr); }
+  .ring svg { width: 150px; }
+}
+
+.so-built__note { margin-top: 22px; font-size: .9rem; color: var(--muted); }
+
+/* The rules */
+.rules { margin-top: clamp(28px, 5vh, 56px); display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(32px, 5vw, 72px); border-top: 1px solid var(--line-2); }
+.rule { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
+.rule h4 { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.2; font-weight: 750; font-stretch: 110%; letter-spacing: -.01em; }
+.rule p { margin-top: 8px; max-width: 44ch; color: var(--muted); }
+@media (min-width: 760px) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+@media (max-width: 760px) {
+  .oe__title { white-space: normal; }
+  .oe__line { display: block; }
+  .oe__mark { display: block; width: 1.25em; margin-bottom: .12em; }
+  .oe__w { display: block; }
+  .prod a::before { left: -10px; }
+}
+
+/* ==========================================================================
    Small screens
    ========================================================================== */
-@media (max-width: 820px) {
+@media (max-width: 980px) {
   :root { --nav-h: 64px; }
   .menu-btn { display: grid; }
   .nav__links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 4px var(--gutter) 20px; background: var(--bg); border-bottom: 1px solid var(--line); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
@@ -656,6 +881,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
       <span class="brand__name" aria-hidden="true">Arman Amir</span>
     </a>
     <nav class="nav__links" id="navlinks" aria-label="Sections">
+      <a href="#optimal-engagement" data-nav="oe">Optimal Engagement</a>
       <a href="#work" data-nav="work">Work</a>
       <a href="#experience" data-nav="experience">Experience</a>
       <a href="#skills" data-nav="skills">Skills</a>
@@ -678,6 +904,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 <nav class="rail" id="rail" aria-label="Jump to a section">
   <i class="rail__fill" aria-hidden="true"></i>
   <a href="#top" data-rail="top"><span>Intro</span></a>
+  <a href="#optimal-engagement" data-rail="oe"><span>Optimal Engagement</span></a>
   <a href="#work" data-rail="work"><span>Work</span></a>
   <a href="#more" data-rail="more"><span>More builds</span></a>
   <a href="#experience" data-rail="experience"><span>Experience</span></a>
@@ -695,7 +922,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
     <div class="hero__top">
       <div class="hero__copy">
         <p class="hero__thesis intro" style="--i:0">I build AI agents that take one input and hand back finished work.</p>
-        <p class="hero__sub intro" style="--i:1">Senior at Penn State with two internships at a federal IT contractor. Looking for an entry-level AI engineer or software developer role starting May 2027.</p>
+        <p class="hero__sub intro" style="--i:1">Penn State senior, founder of Optimal Engagement, and a two-time intern at a federal IT contractor. Looking for an entry-level AI engineer or software developer role starting May 2027.</p>
         <div class="hero__cta intro" style="--i:2">
           <a class="btn btn--solid cut" href="#work">See the work</a>
           <a class="btn cut" href="#contact">Contact me</a>
@@ -722,8 +949,272 @@ main { position: relative; z-index: 1; background: var(--bg); }
   <section class="statement" id="about" data-sec data-rail-id="top" data-nav-id="">
     <div class="statement__pin">
       <div class="wrap">
-        <p class="statement__text" id="statement">I’m a senior at Penn State studying Information Sciences and Technology. Over two internships at TechTrend, a federal IT contractor, I built an AI agent that turns product files into finished marketing pieces, AI-assisted Power BI dashboards, and a chatbot that answers from company content. I’m looking for a full-time role where I can keep building tools like these.</p>
+        <p class="statement__text" id="statement">I’m a senior at Penn State studying Information Sciences and Technology. I run Optimal Engagement, a studio that builds AI tools that keep your mind in the task. Over two internships at TechTrend, a federal IT contractor, I built an AI agent that turns product files into finished marketing pieces, AI-assisted Power BI dashboards, and a chatbot that answers from company content.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ======================= OPTIMAL ENGAGEMENT ======================= -->
+  <section class="oe" id="optimal-engagement" data-sec data-rail-id="oe" data-nav-id="oe" aria-labelledby="oe-title">
+    <div class="wrap">
+      <p class="ctx rv"><span>Founder</span><span>Since December 2026</span><span>Built with Claude Code</span></p>
+      <h2 class="oe__title rv" id="oe-title" data-fit aria-label="Optimal Engagement">
+        <span class="oe__line" data-fit-line aria-hidden="true">
+          <svg class="oe__mark" viewBox="11.98 57 216.04 126" focusable="false">
+            <g class="oe__open"><g class="oe__blink">
+              <path class="oe__eye" d="M120 57C166.32 57 206.71 82.38 228.02 120C206.71 157.62 166.32 183 120 183C73.68 183 33.29 157.62 11.98 120C33.29 82.38 73.68 57 120 57ZM120 79C97.36 79 79 97.36 79 120C79 142.64 97.36 161 120 161C142.64 161 161 142.64 161 120C161 97.36 142.64 79 120 79Z"/>
+              <g class="oe__look"><path class="oe__pupil" d="M109 96L131 96C138.18 96 144 101.82 144 109L144 131C144 138.18 138.18 144 131 144L109 144C101.82 144 96 138.18 96 131L96 109C96 101.82 101.82 96 109 96Z"/></g>
+            </g></g>
+          </svg>
+          <span class="oe__w oe__w1">Optimal</span> <span class="oe__w oe__w2">Engagement</span>
+        </span>
+      </h2>
+      <div class="oe__intro">
+        <p class="lede rv">My studio. It builds AI tools that keep your mind in the task. We take things people have to do, like studying for a final or following a recipe, and make every step something they actually want to do.</p>
+        <p class="oe__origin rv" style="--i:1">It started with one final exam. I built a study kit for my own A-I 100 final: a tower to climb, a feed to scroll and a story to fall asleep to. That kit grew into Tether, a tool for any class, and into the idea behind the company.</p>
+      </div>
+      <ul class="oe__products stagger" aria-label="Products">
+        <li class="prod prod--te"><a href="#tether"><b>Tether</b><span class="pill pill--live">Live</span><span class="prod__what">Turns your class files into a whole study set</span></a></li>
+        <li class="prod prod--so"><a href="#sous"><b>Sous</b><span class="pill">In development</span><span class="prod__what">Recipes you can watch</span></a></li>
+      </ul>
+      <div class="oe__foot">
+        <p class="oe__role rv">I write the specs, make the product calls and build with Claude Code. Every change lands as a pull request that I review and merge.</p>
+        <div class="oe__links rv" style="--i:1">
+          <a class="btn btn--sm cut" href="https://www.linkedin.com/company/optimal-engagement">Company LinkedIn</a>
+          <a class="btn btn--sm cut" href="https://x.com/OptEngagement">X</a>
+          <a class="btn btn--sm cut" href="https://www.instagram.com/optengagement/">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The problem the studio answers -->
+  <section class="scene scene--why" id="oe-why" style="--len:2.6" aria-labelledby="why-title">
+    <div class="scene__sticky">
+      <div class="wrap scene__grid">
+        <div class="scene__text">
+          <h3 class="d-m scene__title rv" id="why-title">150 seconds. Then 75. Now 47.</h3>
+          <p class="why__body rv">That’s how long people stay on one screen before switching, in studies by Gloria Mark’s team at UC Irvine: about two and a half minutes in 2004, 75 seconds in 2012 and 47 seconds in her recent work. Asking people to focus harder doesn’t work. Making the task worth staying on does.</p>
+          <p class="why__answer" data-at=".8">So every product is built for 47 seconds. Each screen hands you something to do, something to win or something to finish next.</p>
+          <p class="why__src rv">Source: <a href="https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone">Gloria Mark on the UCI Podcast, University of California, 2023</a></p>
+        </div>
+        <div class="why__vis scene__stage cut rv" role="img" aria-label="Chart: average time on one screen before switching fell from 150 seconds in 2004 to 75 seconds in 2012 and 47 seconds in recent studies.">
+          <p class="why__year" data-why-year>Recent studies</p>
+          <p class="why__clock"><span class="why__num" data-why-num>47</span><span class="why__unit">seconds</span></p>
+          <p class="why__cap">Average time on one screen before switching</p>
+          <div class="why__bars">
+            <div class="why__bar" style="--w:100%"><span>2004</span><i></i><b>150 s</b></div>
+            <div class="why__bar" style="--w:50%"><span>2012</span><i></i><b>75 s</b></div>
+            <div class="why__bar is-now" style="--w:31.33%"><span>Recent</span><i></i><b>47 s</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tether: the run -->
+  <section class="scene" id="tether" style="--len:3.6" aria-labelledby="te-title">
+    <div class="scene__sticky">
+      <div class="wrap scene__grid">
+        <div class="scene__text">
+          <p class="ctx rv"><b class="te">Tether</b><span>Live</span><span>Study sets from class files</span></p>
+          <h3 class="d-m scene__title rv" id="te-title">Class files in. A whole study set out.</h3>
+          <p class="scene__body rv">Drop in your slides, PDFs, notes and the professor’s study guide. Tether reads them right on the page, Claude writes the whole set, and every question gets checked before you ever see it.</p>
+          <ol class="steps rv">
+            <li data-from="0" data-to=".2"><strong>Tell it about the class</strong><span><i>The class, the exam date, how many questions it has and what the professor stressed.</i></span></li>
+            <li data-from=".2" data-to=".42"><strong>Add everything you have</strong><span><i>PDF, PowerPoint, Word, notes and pictures, all read in the browser. No files? Claude teaches it from what it knows.</i></span></li>
+            <li data-from=".42" data-to=".86"><strong>Claude builds it, then checks it</strong><span><i>Notes, a plan, questions, a mock final, reels, a book and a study kit. A check step answers every question cold and drops the ones it gets wrong.</i></span></li>
+            <li data-from=".86" data-to="1"><strong>Study five ways</strong><span><i>A tower to climb, reels to scroll, a picture book, a mock exam and a room to build, all from the same class.</i></span></li>
+          </ol>
+          <ul class="tags rv" aria-label="Built with"><li>Claude</li><li>JavaScript</li><li>pdf.js</li><li>JSZip</li><li>Cloudflare</li><li>Playwright</li></ul>
+        </div>
+
+        <div class="board board--te cut rv" data-run-at=".2" data-done-at=".86" data-idle="Waiting for class files" data-run="Building the study set" data-done="Study set ready">
+          <div class="board__bar"><span>Illustrated run, A-I 100 final</span><span class="status" aria-hidden="true">Study set ready</span></div>
+          <div class="board__body b4" role="img" aria-label="Diagram: class files go into Tether, which reads them, takes notes, plans the course, writes questions, checks every answer, writes a mock final and builds the channels. A full run on the A-I 100 class files made 82 Claude calls, 17 topics and 496 questions before review. Out come five channels: Tower Conquest, reels, a picture book, a mock exam and a room.">
+            <div class="b4__top">
+              <div class="b4__files">
+                <p class="cap">Class files</p>
+                <span class="fchip pop" data-at=".03"><i>PPTX</i>Lecture slides</span>
+                <span class="fchip pop" data-at=".08"><i>PDF</i>Readings</span>
+                <span class="fchip pop" data-at=".13"><i>DOCX</i>Study guide</span>
+                <span class="fchip pop" data-at=".17"><i>MD</i>My notes</span>
+              </div>
+              <ol class="gen">
+                <li data-at=".2" data-done=".28"><b>Read the files</b><span>On the page, with pdf.js and JSZip</span></li>
+                <li data-at=".28" data-done=".35"><b>Take notes</b><span>Facts, each with its source</span></li>
+                <li data-at=".35" data-done=".42"><b>Plan the course</b><span>Topics, six zones, the exam blueprint</span></li>
+                <li data-at=".42" data-done=".56"><b>Write questions</b><span>Multiple choice, sort and order</span></li>
+                <li data-at=".56" data-done=".66"><b>Check every answer</b><span>Answered cold, misses dropped</span></li>
+                <li data-at=".66" data-done=".76"><b>Write the mock final</b><span>As long as the real one</span></li>
+                <li data-at=".76" data-done=".86"><b>Build the channels</b><span>Tower, reels, book and kit</span></li>
+              </ol>
+              <dl class="b4__count">
+                <div><dt>Claude calls</dt><dd data-tick="0,82,.2,.86">82</dd></div>
+                <div><dt>Topics</dt><dd data-tick="0,17,.35,.42">17</dd></div>
+                <div><dt>Questions</dt><dd data-tick="0,496,.42,.56">496</dd></div>
+              </dl>
+            </div>
+            <div class="b4__out">
+              <figure class="b4__shot pop" data-at=".86"><img src="assets/tether-tower.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><figcaption>Tower</figcaption></figure>
+              <figure class="b4__shot pop" data-at=".885"><img src="assets/tether-reels.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><figcaption>Reels</figcaption></figure>
+              <figure class="b4__shot pop" data-at=".91"><img src="assets/tether-book.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><figcaption>Book</figcaption></figure>
+              <figure class="b4__shot pop" data-at=".935"><img src="assets/tether-exam.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><figcaption>Exam</figcaption></figure>
+              <figure class="b4__shot pop" data-at=".96"><img src="assets/tether-room.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><figcaption>Room</figcaption></figure>
+            </div>
+            <p class="b4__note">Counts from a full run on my A-I 100 class files, before review.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tether: the five channels, sideways -->
+  <section class="hs" id="tether-channels" aria-labelledby="ch-title">
+    <div class="hs__sticky">
+      <div class="wrap hs__head">
+        <h3 class="d-m rv" id="ch-title">Five ways in. Pick the one you’ll actually open.</h3>
+        <p class="lede rv" style="--i:1">Every channel teaches the same class, so switching it up never means leaving it.</p>
+      </div>
+      <div class="hs__viewport" tabindex="0" role="region" aria-label="Tether’s five channels">
+        <ul class="hs__track">
+          <li class="chan">
+            <figure class="chan__shot cut"><img src="assets/tether-tower.jpg" width="960" height="600" alt="Tower Conquest’s start screen: sixty levels, six guardians, four rivals and one Proctor." loading="lazy" decoding="async"></figure>
+            <h4 class="chan__name">Tower Conquest</h4>
+            <p class="chan__desc">A game you climb. Every right answer lifts you one level. Beat the guardian on each floor, stay ahead of four rivals and take down the Proctor at the top. Miss one and it waits for a rematch, and the band plays faster as your streak grows.</p>
+          </li>
+          <li class="chan">
+            <figure class="chan__shot cut"><img src="assets/tether-reels.jpg" width="960" height="600" alt="A LOCK IN reel in a phone-shaped feed, with a caption and a quick check." loading="lazy" decoding="async"></figure>
+            <h4 class="chan__name">LOCK IN reels</h4>
+            <p class="chan__desc">A feed you can’t put down, on purpose. Short voiced explainers, one idea each, with captions, quick checks and comments full of memory tricks. The feed learns what you keep missing.</p>
+          </li>
+          <li class="chan">
+            <figure class="chan__shot cut"><img src="assets/tether-book.jpg" width="960" height="600" alt="The cover of Goodnight, Little Neuron, a narrated bedtime picture book." loading="lazy" decoding="async"></figure>
+            <h4 class="chan__name">Picture book</h4>
+            <p class="chan__desc">A bedtime story for the whole course. A little character carries a lantern up the tower, one floor for each part of the class, and pages marked Try it have something to tap.</p>
+          </li>
+          <li class="chan">
+            <figure class="chan__shot cut"><img src="assets/tether-exam.jpg" width="960" height="600" alt="A timed mock final on a bubble sheet, showing question 1 of 40." loading="lazy" decoding="async"></figure>
+            <h4 class="chan__name">Mock exam</h4>
+            <p class="chan__desc">A dress rehearsal for the real thing. A timed exam on a bubble sheet with as many questions as the real one, graded with an explanation for every answer.</p>
+          </li>
+          <li class="chan">
+            <figure class="chan__shot cut"><img src="assets/tether-room.jpg" width="960" height="600" alt="An isometric bedroom furnished with lamps, plants, a bed and a desk." loading="lazy" decoding="async"></figure>
+            <h4 class="chan__name">Room</h4>
+            <p class="chan__desc">A room that grows as you learn. Right answers earn coins, and coins furnish a room you arrange however you like, so your progress is something you can see.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="hs__progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- Tether: numbers and how it is built -->
+  <section class="sec te-more" id="tether-built" aria-labelledby="tb-title">
+    <div class="wrap">
+      <dl class="nums stagger">
+        <div><dt>levels to climb</dt><dd>60</dd></div>
+        <div><dt>guardians, one per floor</dt><dd>6</dd></div>
+        <div><dt>rivals racing you up</dt><dd>4</dd></div>
+        <div><dt>Proctor waiting at the top</dt><dd>1</dd></div>
+      </dl>
+      <div class="te-extra">
+        <p class="rv">Every set also carries a study kit, one tap from anything else: a notepad, a two-sided cheat sheet, a study guide, a calendar and daily quests.</p>
+        <p class="rv" style="--i:1">A set doesn’t need an exam. Pick Just to learn and Tether plans any subject into topics, a language included. Language sets add a lab with lessons, spaced-repetition cards, tone training and role-play with Claude, plus stroke-by-stroke character writing.</p>
+      </div>
+      <h3 class="d-m built__title rv" id="tb-title">How Tether is built</h3>
+      <ul class="notes stagger">
+        <li><h4>Runs inside Claude</h4><p>Tether is one Claude artifact. It asks Claude for each step on the viewer’s own account, so there’s no server to run and no API key to manage. Natural voices come from the same runtime, and sets and progress are saved per person and follow you between devices.</p></li>
+        <li><h4>One format, every engine</h4><p>Claude writes a class pack, a single JSON object with topics, facts, questions, reels, the book and the kit. The tower, reels, book, exam, room and language lab all play the same pack.</p></li>
+        <li><h4>A generator that can’t lose work</h4><p>About a dozen steps run in the page, two Claude calls at a time, with planning and question writing on the stronger model tier. Work saves after every step, so a closed tab or a rate limit just means pressing Continue.</p></li>
+        <li><h4>Grounded and checked</h4><p>Every question points at the page it came from. Code checks each answer for one right option, distinct wrong ones, no “all of the above” and real sources. Then a check step answers every question cold: a wrong pick drops it and a doubt flags it for review.</p></li>
+        <li><h4>Safe with text it didn’t write</h4><p>File text is treated as material, never as instructions, so a file can’t steer Claude. Everything from files or Claude is cleaned before it’s drawn, libraries are pinned by checksum, and the live site runs a strict content policy.</p></li>
+        <li><h4>Tested like a product</h4><p>Playwright runs the whole app against a stand-in Claude, real class files, every channel, phones with Safari’s floating bar and the security rules. axe-core checks the language lab in light, dark and high-contrast looks.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sous: the cook view -->
+  <section class="scene" id="sous" style="--len:3.3" aria-labelledby="so-title">
+    <div class="scene__sticky">
+      <div class="wrap scene__grid">
+        <div class="scene__text">
+          <p class="ctx rv"><b class="so">Sous</b><span>In development</span><span>Recipes you can watch</span></p>
+          <h3 class="d-m scene__title rv" id="so-title">A recipe in. A walkthrough you can watch out.</h3>
+          <p class="scene__body rv">Most recipes are a wall of words, and the line you skim is the one that ruins dinner. Sous turns any recipe into picture instructions you can follow at a glance.</p>
+          <ol class="steps rv">
+            <li data-from="0" data-to=".2"><strong>Ask the way you talk</strong><span><i>Say what you’re craving, snap a photo of what’s in the fridge, or paste a recipe you already have.</i></span></li>
+            <li data-from=".2" data-to=".4"><strong>Every ingredient, pictured</strong><span><i>See exactly what to grab and prep before the pan gets hot.</i></span></li>
+            <li data-from=".4" data-to=".62"><strong>Every step, animated</strong><span><i>Each move is drawn out in order, so the action is always clear.</i></span></li>
+            <li data-from=".62" data-to="1"><strong>Timers you can read across the room</strong><span><i>A big countdown ring, with cues at the moments that matter.</i></span></li>
+          </ol>
+          <ul class="tags rv" aria-label="Built with"><li>Claude</li><li>JavaScript</li><li>Canvas</li><li>three.js</li><li>Python</li><li>OpenCV</li></ul>
+        </div>
+
+        <div class="board board--so cut rv" data-run-at=".5" data-done-at=".95" data-idle="Step 4 of 7" data-run="Step 4 of 7, timer running" data-done="Next: rest the steak">
+          <div class="board__bar"><span>Concept preview, garlic butter steak</span><span class="status" aria-hidden="true">Next: rest the steak</span></div>
+          <div class="board__body b5" role="img" aria-label="Concept preview of a Sous step. The request garlic butter steak for two becomes pictured ingredients (ribeye, butter, garlic and thyme), an animated pan where butter foams and a spoon bastes the steak, and a 45-second timer ring with the cue: Butter’s foaming, start basting.">
+            <div class="ask"><span class="lab">Asked for</span><span class="ask__field"><span class="type type--so">Garlic butter steak for two</span></span></div>
+            <ul class="ing">
+              <li class="pop" data-at=".2"><svg class="ing__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10c4-5 14-6 18-1 3 4 2 11-2 13-5 3-13 3-16-1-3-3-3-8 0-11z" fill="#9a5230"/><path d="M8 10c4-5 14-6 18-1" fill="none" stroke="#ecd7b0" stroke-width="3" stroke-linecap="round"/></svg><b>Ribeye</b><span>1 thick-cut</span></li>
+              <li class="pop" data-at=".24"><svg class="ing__ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="10" width="22" height="13" rx="2" fill="#f2d98a"/><path d="M5 14h22" stroke="#d8b95e" stroke-width="1.5"/></svg><b>Butter</b><span>3 tbsp</span></li>
+              <li class="pop" data-at=".28"><svg class="ing__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c2 3 8 6 8 13a8 8 0 0 1-16 0c0-7 6-10 8-13z" fill="#efe6cf" stroke="#a8946a" stroke-width="1.2"/><path d="M16 9v17M12 12c-2 4-2 9 0 13M20 12c2 4 2 9 0 13" fill="none" stroke="#a8946a" stroke-width="1.3"/></svg><b>Garlic</b><span>4 cloves</span></li>
+              <li class="pop" data-at=".32"><svg class="ing__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 27L23 5" stroke="#5f7d3c" stroke-width="1.6" stroke-linecap="round"/><g fill="#7c9a52"><ellipse cx="13" cy="20" rx="3.4" ry="1.6" transform="rotate(-30 13 20)"/><ellipse cx="18" cy="21" rx="3.4" ry="1.6" transform="rotate(30 18 21)"/><ellipse cx="16" cy="14" rx="3.2" ry="1.5" transform="rotate(-30 16 14)"/><ellipse cx="21" cy="14" rx="3" ry="1.5" transform="rotate(30 21 14)"/><ellipse cx="20" cy="8" rx="2.8" ry="1.4" transform="rotate(-30 20 8)"/></g></svg><b>Thyme</b><span>3 sprigs</span></li>
+            </ul>
+            <div class="b5__stage">
+              <svg class="pan" viewBox="0 0 400 250" aria-hidden="true">
+                <defs><clipPath id="steak-clip"><path d="M124 96C146 70 214 64 238 90C260 112 256 160 230 176C200 194 140 192 118 168C96 146 100 116 124 96Z"/></clipPath></defs>
+                <g class="pan__steam pop" data-at=".42" fill="none" stroke-width="3" stroke-linecap="round"><path d="M150 40c-9-11 9-17 0-30"/><path d="M184 34c-9-11 9-17 0-30"/><path d="M218 40c-9-11 9-17 0-30"/></g>
+                <rect class="pan__handle" x="284" y="117" width="112" height="24" rx="12"/>
+                <circle class="pan__rim" cx="178" cy="129" r="112"/>
+                <circle class="pan__base" cx="178" cy="129" r="98"/>
+                <g class="pan__foam pop" data-at=".42"><circle cx="112" cy="150" r="9"/><circle cx="128" cy="178" r="7"/><circle cx="104" cy="126" r="6"/><circle cx="246" cy="168" r="8"/><circle cx="258" cy="128" r="7"/><circle cx="236" cy="190" r="6"/><circle cx="152" cy="196" r="7"/><circle cx="198" cy="198" r="6"/><circle cx="96" cy="140" r="4"/><circle cx="264" cy="150" r="4"/></g>
+                <path class="steak" d="M124 96C146 70 214 64 238 90C260 112 256 160 230 176C200 194 140 192 118 168C96 146 100 116 124 96Z"/>
+                <g class="steak__sear" clip-path="url(#steak-clip)"><path d="M120 150L180 74M146 172L214 86M178 186L246 104M110 122L150 74"/><path d="M130 88L230 178M116 116L196 186" opacity=".55"/></g>
+                <path class="steak__fat" d="M124 96C146 70 214 64 238 90"/>
+                <g class="pan__garlic pop" data-at=".4"><ellipse cx="96" cy="104" rx="9" ry="6" transform="rotate(-25 96 104)"/><ellipse cx="262" cy="196" rx="9" ry="6" transform="rotate(20 262 196)"/><ellipse cx="140" cy="210" rx="8" ry="5.5" transform="rotate(-10 140 210)"/></g>
+                <g class="pan__thyme pop" data-at=".4"><path d="M250 82l24-26M256 76l8 2M262 70l8 2M252 80l-2-8M258 74l-2-8" /></g>
+                <g class="spoon pop" data-at=".5" data-until=".95"><path class="spoon__handle" d="M262 46L340 8"/><ellipse class="spoon__bowl" cx="246" cy="56" rx="22" ry="15" transform="rotate(-26 246 56)"/></g>
+              </svg>
+              <div class="ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__bg" cx="60" cy="60" r="50"/><circle class="ring__fg" cx="60" cy="60" r="50"/></svg>
+                <p class="ring__in"><b data-tick="45,0,.5,.95" data-time>0:20</b><span>Baste</span></p>
+              </div>
+            </div>
+            <p class="cue pop" data-at=".44" data-until=".95"><b aria-hidden="true">!</b>Butter’s foaming. Start basting.</p>
+            <p class="b5__step"><b>Step 4 of 7: Baste.</b> Tilt the pan toward you and spoon the foaming butter over the steak, again and again.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sous: how it is built -->
+  <section class="sec so-built" id="sous-built" aria-labelledby="sb-title">
+    <div class="wrap">
+      <h3 class="d-m rv" id="sb-title">How Sous is built</h3>
+      <ul class="notes stagger">
+        <li><h4>Drawn by a pipeline</h4><p>Small three.js models are rendered in headless Chromium as hidden guides. A Python painter built on OpenCV and cairo then draws each one as a flat, warm, hand-drawn picture. That’s over 300 pictures, and the whole set can be redrawn from scripts.</p></li>
+        <li><h4>Every frame comes from the clock</h4><p>The 2D canvas engine works out each frame from the time alone, so a loop looks the same the tenth time as the first and jumping ahead matches playing through. Nothing teleports and nothing pops in.</p></li>
+        <li><h4>Tests that catch one bad frame</h4><p>Playwright plays every clip at 30 frames a second and flags any single-frame jump, checks that loops match frame for frame, and runs whole cooking flows on a phone, an iPad and a desktop.</p></li>
+        <li><h4>Made for a real kitchen</h4><p>Dietary restrictions with an allergy double-check, a grocery list and a nutrition page for anyone tracking macros. It runs as a Claude artifact on a phone, tablet or laptop, checked against WCAG 2.1 AA in both themes.</p></li>
+      </ul>
+      <p class="so-built__note rv">Sous is in development, so the look and details may change before it launches.</p>
+    </div>
+  </section>
+
+  <!-- The studio's rules -->
+  <section class="sec oe-rules" id="oe-rules" aria-labelledby="rules-title">
+    <div class="wrap">
+      <h3 class="d-m rv" id="rules-title">Six rules every product has to pass</h3>
+      <ul class="rules stagger">
+        <li class="rule"><h4>Make the task the fun part</h4><p>No rewards bolted onto a boring task. The task itself becomes the thing you want to do.</p></li>
+        <li class="rule"><h4>Hook them in seconds</h4><p>First impressions decide everything, so lead with something to do, not something to read.</p></li>
+        <li class="rule"><h4>Show it, don’t tell it</h4><p>If it can be a picture, an animation or a game, it shouldn’t be a paragraph.</p></li>
+        <li class="rule"><h4>Always one more</h4><p>Levels, streaks, quests and a boss at the top, so every right answer moves something forward.</p></li>
+        <li class="rule"><h4>A miss is a rematch</h4><p>Getting one wrong earns a rematch later instead of stopping the run.</p></li>
+        <li class="rule"><h4>Check the work</h4><p>AI writes fast, so it has to prove it. Tether checks every answer before a question reaches you.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -731,7 +1222,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
   <section class="work-intro" id="work" data-sec data-rail-id="work" data-nav-id="work">
     <div class="wrap">
       <h2 class="d-l rv rv--focus">Selected work</h2>
-      <p class="lede rv" style="--i:1">Three builds that share a pattern. Something goes in, and finished work comes out. Keep scrolling to run each one.</p>
+      <p class="lede rv" style="--i:1">Three more builds that share the same pattern. Something goes in, and finished work comes out. Keep scrolling to run each one.</p>
     </div>
   </section>
 
@@ -940,13 +1431,18 @@ main { position: relative; z-index: 1; background: var(--bg); }
           <p class="row__meta">IST 256, spring 2025</p>
         </li>
         <li class="row rv">
-          <h3 class="row__title">Agentic AI case study <span class="badge">In progress</span></h3>
-          <p class="row__desc">An individual case study on how Salesforce uses its own agentic AI, Agentforce, to automate marketing lead generation.</p>
+          <h3 class="row__title">Capstone: Power BI reporting for Advanced Home Care</h3>
+          <p class="row__desc">A sponsored team project that automated the company’s recurring financial reports in Power BI, built on its real data. I presented the system architecture and the Power BI demo.</p>
           <p class="row__meta">ETI 421, fall 2026</p>
         </li>
         <li class="row rv">
-          <h3 class="row__title">Online presence report for a local restaurant <span class="badge">In progress</span></h3>
-          <p class="row__desc">A three-person project on improving a State College pizza shop’s online presence and ordering. The proposal and progress report are delivered, and the formal analytical report is next.</p>
+          <h3 class="row__title">Agentic AI case study</h3>
+          <p class="row__desc">An individual case study on how Salesforce uses its own agentic AI, Agentforce, to automate marketing lead generation on its website.</p>
+          <p class="row__meta">ETI 421, fall 2026</p>
+        </li>
+        <li class="row rv">
+          <h3 class="row__title">Online presence report for Monte Carlo Pizza &amp; Wings</h3>
+          <p class="row__desc">A three-person project on improving a State College pizza shop’s online presence and ordering, carried from the proposal and a progress report through to a formal analytical report.</p>
           <p class="row__meta">ENGL 202D, fall 2026</p>
         </li>
       </ul>
@@ -957,10 +1453,23 @@ main { position: relative; z-index: 1; background: var(--bg); }
   <section class="sec xp" id="experience" data-sec data-rail-id="experience" data-nav-id="experience">
     <div class="wrap">
       <h2 class="d-l rv rv--focus">Experience</h2>
-      <p class="lede rv" style="--i:1">Two internships at TechTrend, Inc., a federal IT contractor in Reston, Virginia that builds AI solutions for government clients.</p>
+      <p class="lede rv" style="--i:1">My own studio, and two internships at TechTrend, Inc., a federal IT contractor in Reston, Virginia that builds AI solutions for government clients.</p>
       <div class="tl" id="timeline">
         <span class="tl__line" aria-hidden="true"></span>
         <ol class="tl__list">
+          <li class="tl__item rv">
+            <div class="tl__year" aria-hidden="true">Now</div>
+            <div class="tl__body">
+              <h3 class="d-m">Founder</h3>
+              <p class="ctx"><span>Optimal Engagement</span><span>December 2026 to present</span></p>
+              <ul class="bul">
+                <li>Founded a studio that builds AI tools that keep your mind in the task, with two products: Tether, live now, and Sous, in development.</li>
+                <li>Built Tether, which turns a class’s files into a full study set on Claude, with every question grounded in its source and checked before use.</li>
+                <li>Building Sous, which turns any recipe into a visual walkthrough with pictured ingredients, animated steps and timers with cues.</li>
+                <li>Write the specs, make the product calls and ship with Claude Code through pull requests I review, and run the company website on Cloudflare.</li>
+              </ul>
+            </div>
+          </li>
           <li class="tl__item rv">
             <div class="tl__year" aria-hidden="true">2026</div>
             <div class="tl__body">
@@ -1258,7 +1767,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
         if (!avail) return;
         var c = el.cloneNode(true);
         c.removeAttribute('data-fit'); c.removeAttribute('id');
-        c.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;width:auto;margin:0;font-size:100px;transition:none;--wdth:125;';
+        c.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;width:auto;margin:0;font-size:100px;transition:none;transform:none;filter:none;--wdth:125;';
         el.parentNode.appendChild(c);
         var line = c.querySelector('[data-fit-line]') || c;
         var nat = line.getBoundingClientRect().width;
@@ -1388,8 +1897,44 @@ main { position: relative; z-index: 1; background: var(--bg); }
       }
 
       // Scenes: one scroll progress value runs each diagram.
+      var hooks = {};
+      var ease2 = function (k) { return 1 - (1 - k) * (1 - k); };
+      var mmss = function (v) { var t = Math.max(0, Math.round(v)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); };
+
+      // The attention chart: 150 seconds, then 75, then 47.
+      (function () {
+        var sc = $('#oe-why');
+        if (!sc) return;
+        var num = $('[data-why-num]', sc), year = $('[data-why-year]', sc), bars = $$('.why__bar', sc);
+        var years = ['2004', '2012', 'Recent studies'], draw = [[0.02, 0.16], [0.26, 0.46], [0.58, 0.74]], lastN = -1, lastY = -1;
+        hooks['oe-why'] = function (p) {
+          var n = 47;
+          if (p < 0.24) n = 150;
+          else if (p < 0.46) n = 150 - 75 * ease2((p - 0.24) / 0.22);
+          else if (p < 0.56) n = 75;
+          else if (p < 0.74) n = 75 - 28 * ease2((p - 0.56) / 0.18);
+          n = Math.round(n);
+          if (n !== lastN) { lastN = n; num.textContent = n; }
+          var y = p < 0.35 ? 0 : (p < 0.65 ? 1 : 2);
+          if (y !== lastY) {
+            lastY = y;
+            year.textContent = years[y];
+            bars.forEach(function (b, i) { b.classList.toggle('is-now', i === y); });
+          }
+          for (var i = 0; i < bars.length; i++) {
+            bars[i].style.setProperty('--k', clamp((p - draw[i][0]) / (draw[i][1] - draw[i][0]), 0, 1).toFixed(3));
+          }
+        };
+      })();
+
+      // The Sous timer ring empties as its clock runs down.
+      hooks.sous = function (p) {
+        var sc = $('#sous');
+        if (sc) sc.style.setProperty('--rk', clamp((p - 0.5) / 0.45, 0, 1).toFixed(4));
+      };
+
       $$('.scene').forEach(function (sc) {
-        var board = $('.board', sc), status = $('.status', sc), clock = $('[data-clock]', sc);
+        var board = $('.board', sc) || $('.scene__stage', sc), status = $('.status', sc), clock = $('[data-clock]', sc), hook = hooks[sc.id];
         var num = function (el, a) { return el.hasAttribute(a) ? parseFloat(el.getAttribute(a)) : null; };
         var items = $$('[data-at], [data-done]', sc).map(function (el) {
           var until = num(el, 'data-until');
@@ -1398,7 +1943,12 @@ main { position: relative; z-index: 1; background: var(--bg); }
         var steps = $$('.steps li', sc).map(function (el) {
           return { el: el, from: parseFloat(el.getAttribute('data-from')), to: parseFloat(el.getAttribute('data-to')), s: -1 };
         });
-        var runAt = parseFloat(board.getAttribute('data-run-at')), doneAt = parseFloat(board.getAttribute('data-done-at')), state = '';
+        var ticks = $$('[data-tick]', sc).map(function (el) {
+          var a = el.getAttribute('data-tick').split(',').map(parseFloat);
+          return { el: el, f: a[0], t: a[1], a: a[2], b: a[3], time: el.hasAttribute('data-time'), last: '' };
+        });
+        var hasState = !!board && board.hasAttribute('data-run-at');
+        var runAt = hasState ? parseFloat(board.getAttribute('data-run-at')) : 0, doneAt = hasState ? parseFloat(board.getAttribute('data-done-at')) : 0, state = '';
 
         track(sc, function (t) {
           if (sc.classList.contains('is-pinned')) { pinRange(t); return; }
@@ -1423,23 +1973,40 @@ main { position: relative; z-index: 1; background: var(--bg); }
             var v = (p >= s.to && i < steps.length - 1) ? 2 : (p >= s.from ? 1 : 0);
             if (v !== s.s) { s.s = v; s.el.classList.toggle('is-active', v === 1); s.el.classList.toggle('is-done', v === 2); }
           }
-          var ns = p < runAt ? 'idle' : (p < doneAt ? 'run' : 'done');
-          if (ns !== state) {
-            state = ns;
-            board.setAttribute('data-state', ns);
-            if (status) status.textContent = board.getAttribute('data-' + ns);
+          if (hasState) {
+            var ns = p < runAt ? 'idle' : (p < doneAt ? 'run' : 'done');
+            if (ns !== state) {
+              state = ns;
+              board.setAttribute('data-state', ns);
+              if (status) status.textContent = board.getAttribute('data-' + ns);
+            }
+          }
+          for (i = 0; i < ticks.length; i++) {
+            var tk = ticks[i], k = clamp((p - tk.a) / (tk.b - tk.a), 0, 1);
+            var val = tk.f + (tk.t - tk.f) * (tk.time ? k : ease2(k));
+            var tx = tk.time ? mmss(val) : String(Math.round(val));
+            if (tx !== tk.last) { tk.last = tx; tk.el.textContent = tx; }
           }
           if (clock) {
             var sec = Math.round(clamp(p / 0.9, 0, 1) * 120);
             var txt = Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
             if (clock.textContent !== txt) clock.textContent = txt;
           }
+          if (hook) hook(p);
         });
 
         // Entrance for pinned scenes.
         track(sc, function (t) { var top = docTop(sc); t.a = top - vh * 0.9; t.b = top - vh * 0.2; }, function (p) {
           sc.style.setProperty('--e', p.toFixed(3));
         });
+      });
+
+      // Tether's channels slide sideways while the section is pinned.
+      var hsec = $('#tether-channels');
+      if (hsec) track(hsec, function (t) {
+        if (hsec.classList.contains('is-pinned')) pinRange(t); else { t.a = -2; t.b = -1; }
+      }, function (p) {
+        if (hsec.classList.contains('is-pinned')) hsec.style.setProperty('--hp2', p.toFixed(4));
       });
 
       var band = $('#band');
@@ -1643,6 +2210,54 @@ main { position: relative; z-index: 1; background: var(--bg); }
       }
     })();
 
+    /* ---------------- the channel list, swiped by hand ---------------- */
+    (function () {
+      var hs = $('#tether-channels');
+      if (!hs) return;
+      var vp = $('.hs__viewport', hs), q = false;
+      vp.addEventListener('scroll', function () {
+        if (q || hs.classList.contains('is-pinned')) return;
+        q = true;
+        requestAnimationFrame(function () {
+          q = false;
+          var m = vp.scrollWidth - vp.clientWidth;
+          hs.style.setProperty('--hp2', m > 0 ? (vp.scrollLeft / m).toFixed(4) : '0');
+        });
+      }, { passive: true });
+    })();
+
+    /* ---------------- the studio's eye looks at the pointer ---------------- */
+    (function () {
+      var mark = $('.oe__mark');
+      if (!mark || !MOTION) return;
+      var look = $('.oe__look', mark), lid = $('.oe__blink', mark);
+      if (w.matchMedia && w.matchMedia('(pointer: fine)').matches) {
+        var px = 0, py = 0, q = false;
+        d.addEventListener('pointermove', function (e) {
+          px = e.clientX; py = e.clientY;
+          if (q) return;
+          q = true;
+          requestAnimationFrame(function () {
+            q = false;
+            var r = mark.getBoundingClientRect();
+            if (!r.width || r.bottom < 0 || r.top > vh) return;
+            var s = 216 / r.width, dx = (px - (r.left + r.width / 2)) * s, dy = (py - (r.top + r.height / 2)) * s;
+            var dist = Math.sqrt(dx * dx + dy * dy) || 1, pull = Math.min(13, dist * 0.06);
+            look.style.transform = 'translate(' + (dx / dist * pull).toFixed(1) + 'px, ' + (dy / dist * pull).toFixed(1) + 'px)';
+          });
+        }, { passive: true });
+      }
+      var blink = function () {
+        var r = mark.getBoundingClientRect();
+        if (!d.hidden && r.bottom > 0 && r.top < vh && root.classList.contains('motion')) {
+          lid.classList.add('is-blink');
+          setTimeout(function () { lid.classList.remove('is-blink'); }, 150);
+        }
+        setTimeout(blink, 3800 + Math.random() * 3400);
+      };
+      setTimeout(blink, 4200);
+    })();
+
     /* ---------------- measuring ---------------- */
     var offTop = function (el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
 
@@ -1667,6 +2282,19 @@ main { position: relative; z-index: 1; background: var(--bg); }
         var allowance = $('.steps li.is-active', sc) ? 0 : 60;
         if (g.offsetHeight + allowance > vh - nh - 20) sc.classList.remove('is-pinned');
       });
+
+      var hs = $('#tether-channels');
+      if (hs) {
+        hs.classList.remove('is-pinned');
+        hs.style.removeProperty('--hs-dist');
+        if (vw >= 1000 && vh >= 600) {
+          hs.classList.add('is-pinned');
+          var trk = $('.hs__track', hs), stk = $('.hs__sticky', hs);
+          var dist = Math.ceil(trk.scrollWidth - root.clientWidth);
+          if (dist < 80 || stk.scrollHeight > vh + 2) hs.classList.remove('is-pinned');
+          else hs.style.setProperty('--hs-dist', dist + 'px');
+        }
+      }
     };
 
     var measure = function () {
